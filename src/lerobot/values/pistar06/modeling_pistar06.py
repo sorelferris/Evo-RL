@@ -641,6 +641,10 @@ class Pistar06Policy(PreTrainedPolicy):
         return expected_value_from_logits(logits, bin_centers)
 
     def build_training_raw_batch_hook(self, dataset, targets_cfg):
+        """
+        Builds a hook function that computes value targets for each frame in the dataset
+        based on episode-level success and remaining steps, and adds them to the training batch under the specified target key.
+        """
         raw_frames = dataset.hf_dataset.with_format(None)
         frame_count = len(raw_frames)
         if frame_count == 0:
