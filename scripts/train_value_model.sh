@@ -8,6 +8,11 @@ if [ -z "$dataset" ]; then
     exit 1
 fi
 
+lerobot-dataset-report \
+  --dataset="${dataset}" \
+  --root="data/train_data/lerobot_v3.0"
+
+
 lerobot-value-train \
   --job_name="value-${dataset}" \
   --dataset.repo_id="sorel/${dataset}" \
