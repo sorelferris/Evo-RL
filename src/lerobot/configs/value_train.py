@@ -59,12 +59,12 @@ class ValueTrainPipelineConfig(HubMixin):
 
     num_workers: int = 4
     batch_size: int = 64
-    steps: int = 8_000
+    steps: int = 10_000
     log_freq: int = 200
     tolerance_s: float = 1e-4
 
     save_checkpoint: bool = True
-    save_freq: int = 4_000
+    save_freq: int = 5_000
 
     use_value_training_preset: bool = True
     use_policy_training_preset: bool = field(init=False, default=True)
