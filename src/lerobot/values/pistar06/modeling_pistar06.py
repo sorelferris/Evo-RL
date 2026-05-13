@@ -220,7 +220,7 @@ def _load_language_model(
     if AutoConfig is None or AutoModelForCausalLM is None or AutoModel is None:
         raise ImportError("transformers is not installed. Install with `pip install 'lerobot[pi0]'`.")
 
-    model_config = AutoConfig.from_pretrained(repo_id, revision=revision)
+    model_config = AutoConfig.from_pretrained(repo_id, revision=revision, trust_remote_code=True)
     architectures = getattr(model_config, "architectures", None) or []
     prefer_causal_lm = any(isinstance(arch, str) and arch.endswith("ForCausalLM") for arch in architectures)
 
@@ -230,6 +230,7 @@ def _load_language_model(
             revision=revision,
             torch_dtype=dtype,
             output_loading_info=True,
+            trust_remote_code=True,
         )
         _validate_loading_info(repo_id, "language_model(causal_lm)", loading_info)
         if not hasattr(lm_with_head, "model"):
@@ -243,6 +244,7 @@ def _load_language_model(
         revision=revision,
         torch_dtype=dtype,
         output_loading_info=True,
+        trust_remote_code=True,
     )
     _validate_loading_info(repo_id, "language_model(auto_model)", loading_info)
     if not isinstance(language_model, nn.Module):
